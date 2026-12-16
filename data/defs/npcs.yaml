@@ -1,0 +1,19 @@
+# NPCs block movement and never act. Bumping into one starts its dialogue.
+stranger:
+  name: Wary Stranger
+  glyph: "@"
+  color: [192, 192, 255]
+  dialogue: stranger
+
+shadow_gazer:
+  name: Ilos the Shadow-Gazer
+  glyph: "@"
+  color: [160, 128, 255]
+  dialogue: shadow_gazer
+
+trader:
+  name: Tobin the Scavenger
+  glyph: "@"
+  color: [96, 224, 96]
+  dialogue: trader
+  shop: scavenger_stall

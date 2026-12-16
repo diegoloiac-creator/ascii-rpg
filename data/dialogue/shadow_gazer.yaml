@@ -1,0 +1,53 @@
+start: root
+nodes:
+  root:
+    branch:
+      - {if: [{flag: escaped}], goto: after}
+    text: >-
+      An old woman sits cross-legged before a smoky fire, watching the shadows dance
+      on the cave wall. She doesn't look up.
+    choices:
+      - {text: "Do you know a way out of here?", goto: out}
+      - {text: "What are you looking at?", goto: shadows}
+      - {text: "[Leave]", goto: end}
+
+  out:
+    text: >-
+      Out? Out of what? I don't believe there's actually anything out there. My whole
+      world is this cave, and I love these shadows.
+    choices:
+      - {text: "But the door. Something must be behind it.", goto: door}
+      - {text: "[Leave]", goto: end}
+
+  door:
+    text: >-
+      The Great Door? Locked since before anyone remembers. They say the key lies in
+      the deep, with the Cave Mother. Fools go down there all the time. Some even
+      come back.
+    choices:
+      - {text: "Aren't you curious what's out there?", goto: light}
+      - {text: "Thanks.", goto: end}
+
+  shadows:
+    text: >-
+      The shadows, of course. Look, there's a deer. And there, a king. They are the
+      most real things I know.
+    choices:
+      - {text: "They're just shadows cast by the fire.", goto: light}
+      - {text: "[Leave]", goto: end}
+
+  light:
+    branch:
+      - {if: [{knows_spell: lumen}], goto: light_again}
+    text: >-
+      You'd rather have light? Hmph. Then take the word, I never use it, it ruins the
+      shadows. LUMEN. Say it and the dark draws back. Now let me watch.
+    do: [{teach_spell: lumen}]
+
+  light_again:
+    text: "I already gave you your light. Leave me my shadows."
+
+  after:
+    text: >-
+      You went through the door and came back? Then there was nothing out there worth
+      staying for. I told you so.

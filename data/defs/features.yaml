@@ -1,0 +1,14 @@
+# Map features spawned from the terrain legend or spawn markers.
+door:
+  name: wooden door
+  glyph: "+"
+  open_glyph: "'"
+  color: [190, 130, 60]
+
+great_door:
+  name: Great Door
+  glyph: "+"
+  open_glyph: "'"
+  color: [128, 144, 255]
+  locked: true
+  key: great_key

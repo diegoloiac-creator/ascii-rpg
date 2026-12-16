@@ -1,0 +1,33 @@
+# Story texts shown in a full window (effect: show_text: <id>).
+# `body` is a list of paragraphs.
+
+intro:
+  title: Darkness
+  body:
+    - You wake up in a dark and dangerous cave.
+    - Water drips somewhere above you. The air smells of wet stone and old smoke. You do not remember how you got here, and when you try, there is nothing to remember.
+    - Somewhere nearby, someone is scraping at the rock.
+
+key_note:
+  title: A note tied to the key
+  body:
+    - "If you find the key, it means you have managed to kill the Cave Mother."
+    - "The prophecy says that only a brave hero will be able to defeat the monster and find the truth about outside."
+    - "Unfortunately, a lot of people already managed to get this key, so you could be the hero, or just someone that levelled enough. Good luck."
+
+ending:
+  title: Beyond the Door
+  body:
+    - The Great Door groans on its hinges and swings inward. Beyond it, a narrow stair climbs into the dark.
+    - Far above, so faint you might be imagining it, there is a grey smudge that could be light.
+    - You start to climb.
+    - "- End of the beginning -"
+
+# Tutorials: shown once, the first time the situation comes up.
+tutorial_spells:
+  title: "Tutorial: casting spells"
+  body:
+    - "Press Z to cast. Then TYPE the name of the spell (for example: spark) and press Enter."
+    - "If the spell needs a target, a cursor appears on the nearest enemy. Move it with the arrow keys and press Enter to cast, or Esc to cancel."
+    - "Spells you have read work most of the time. You can type ANY words, even spells you have only heard of, but unread magic rarely works."
+    - "Casting costs mana (MP, the blue bar), which slowly comes back. Tab in the spell prompt cycles through the spells you know. Press ? at any time to see all controls."

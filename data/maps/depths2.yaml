@@ -1,0 +1,5 @@
+name: Nest of the Cave Mother
+music: boss_theme
+dark: true
+exits:
+  - {id: up, marker: "<", to: depths1, arrive: down}

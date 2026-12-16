@@ -1,0 +1,6 @@
+name: The Dripping Tunnels
+music: cave_deep
+dark: true
+exits:
+  - {id: up,   marker: "<", to: cavern,  arrive: down}
+  - {id: down, marker: ">", to: depths2, arrive: up}

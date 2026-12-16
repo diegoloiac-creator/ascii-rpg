@@ -1,0 +1,7 @@
+# stock: unlimited supply of each item, sold at item value (Charm adjusts prices).
+# sell_rate: fraction of value paid when the player sells (Charm adjusts it too).
+scavenger_stall:
+  name: Tobin's Scavenged Goods
+  stock: [healing_potion, mana_potion, scroll_lightning, healers_primer, short_sword,
+          leather_armor, chain_mail, ring_of_allure]
+  sell_rate: 0.5

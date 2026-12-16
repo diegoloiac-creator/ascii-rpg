@@ -1,0 +1,13 @@
+# status flow: (not_started) -> active -> complete -> rewarded
+#   complete_if: conditions checked every turn while active
+#   journal: text shown in the character sheet per status
+#   rewards: handed out by the `reward_quest` effect (optional)
+way_out:
+  name: A Way Out
+  complete_if:
+    - {flag: escaped}
+  journal:
+    active: >-
+      You woke up in a cave that nobody seems able to leave. The only way out is the
+      Great Door in the main hall, and it is locked. Find the key.
+    complete: You stepped through the Great Door.

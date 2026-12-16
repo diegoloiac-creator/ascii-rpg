@@ -1,0 +1,55 @@
+# Dialogue graph.
+#   start: first node id
+#   nodes.<id>:
+#     text: what the NPC says (string or list of paragraphs)
+#     do: effects applied when the node is entered
+#     branch: [{if: conditions, goto: node}]  -> first match redirects immediately
+#     choices: [{text, if: conditions, do: effects, goto: node | end}]
+#   A node without (visible) choices shows a single "[Continue]" that ends the talk.
+start: root
+nodes:
+  root:
+    branch:
+      - {if: [{has_item: great_key}], goto: key}
+      - {if: [{flag: met_stranger}], goto: again}
+    text: >-
+      A gaunt figure crouches by the wall, scraping at the rock with a broken knife.
+      They glance at you, unimpressed.
+    choices:
+      - {text: "Why am I here?", goto: why}
+      - {text: "[Leave]", goto: end}
+
+  why:
+    do: [{set_flag: met_stranger}]
+    text: >-
+      No real reason. Where would you otherwise be, if not in a slimy and dangerous
+      cave? Please leave me alone now. I have to find a way out of this place.
+    choices:
+      - {text: "Me too.", goto: party}
+
+  party:
+    text: "You want me to join your party?"
+    choices:
+      - {text: "Yes.", goto: distrust}
+      - {text: "No.", goto: end}
+
+  distrust:
+    text: "Well, I barely know you. I don't trust you."
+    choices:
+      - text: "Come on. Two pairs of eyes see more than one."
+        if: [{stat: [charm, 6]}]
+        goto: almost
+      - {text: "Ok, see you later.", goto: end}
+
+  almost:
+    text: >-
+      ...Hm. You talk well, I'll give you that. Find the key to that door and maybe
+      I'll believe you're worth following.
+
+  again:
+    text: "You again. I told you, I don't trust you. Go scrape your own wall."
+
+  key:
+    text: >-
+      Is that... the key? You actually got past her? Maybe I misjudged you, stranger.
+      Maybe.

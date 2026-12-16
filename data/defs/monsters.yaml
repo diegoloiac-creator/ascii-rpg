@@ -1,0 +1,88 @@
+# Monster templates. Colours: [r, g, b] or "#rrggbb".
+#   accuracy / evasion are on the same scale as the player's Accuracy / Agility (3 = average)
+#   ai: chase (hunts the player when seen) | idle (never moves) | wander
+#   speed: 100 = normal; 150 acts 1.5x per player turn; 50 every other turn
+#   drops: [{item, chance (0-1), count}]   gold: [min, max]
+#   on_death: effects (see README), e.g. set a flag
+
+rat:
+  name: giant rat
+  glyph: r
+  color: [170, 120, 80]
+  hp: 5
+  power: 3
+  accuracy: 3
+  evasion: 3
+  xp: 3
+  sight: 6
+
+cave_bat:
+  name: cave bat
+  glyph: b
+  color: [150, 110, 160]
+  hp: 4
+  power: 2
+  accuracy: 3
+  evasion: 6
+  xp: 3
+  speed: 150
+  sight: 7
+
+goblin:
+  name: goblin
+  glyph: g
+  color: [90, 190, 70]
+  hp: 9
+  power: 4
+  accuracy: 3
+  evasion: 3
+  xp: 6
+  gold: [1, 6]
+  drops:
+    - {item: healing_potion, chance: 0.15}
+
+goblin_chief:
+  name: goblin chief
+  glyph: g
+  color: [255, 48, 48]
+  hp: 20
+  power: 6
+  defense: 2
+  accuracy: 4
+  evasion: 3
+  xp: 20
+  gold: [10, 20]
+  drops:
+    - {item: mana_potion, chance: 1.0}
+
+skeleton:
+  name: skeleton
+  glyph: s
+  color: [225, 225, 200]
+  hp: 16
+  power: 7
+  defense: 2
+  accuracy: 3
+  evasion: 3
+  xp: 12
+  sight: 7
+  speed: 90
+
+cave_mother:
+  name: the Cave Mother
+  glyph: M
+  color: [200, 80, 160]
+  hp: 80
+  power: 13
+  defense: 4
+  accuracy: 5
+  evasion: 4
+  xp: 80
+  sight: 10
+  gold: [60, 60]
+  drops:
+    - {item: great_key, chance: 1.0}
+    - {item: cave_mother_note, chance: 1.0}
+  on_death:
+    - {set_flag: cave_mother_slain}
+    - {message: ["The Cave Mother shudders and goes still. Something metal glints among her remains.", "#c850a0"]}

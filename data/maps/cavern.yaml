@@ -1,0 +1,14 @@
+name: The Sunless Hall
+music: cave_ambient    # placeholder, not played yet
+dark: true             # FOV on; false = fully lit
+start: {marker: "*"}   # where a new game begins (layer-1 marker or {at: [x, y]})
+exits:
+  # id: referenced by other maps' `arrive`; marker/at: where; to: map id; arrive: exit id there
+  - {id: down, marker: ">", to: depths1, arrive: up}
+triggers:
+  # Stepping on the cell runs `do` (once by default; add `once: false` to repeat).
+  - id: beyond_the_door
+    marker: "^"
+    do:
+      - {set_flag: escaped}
+      - {show_text: ending}

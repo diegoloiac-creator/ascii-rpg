@@ -1,0 +1,36 @@
+# Spells are cast by TYPING their name (press z). Any words can be typed;
+# only these do anything. The id, `name` and any `aliases` all work.
+#
+#   mp:      mana cost
+#   target:  {range: N} -> pick a creature; omit for self-cast spells
+#   effects: same effects as items/dialogue (damage: n or [lo, hi], heal, reveal, ...)
+#
+# Success: 80% if the player has READ the spell (Spellbook), 20% if not,
+# +/- 5% per point of Accuracy vs the target's evasion. See game/magic.py.
+
+spark:
+  name: Spark
+  mp: 3
+  target: {range: 6}
+  effects:
+    - {damage: [5, 9]}
+
+firebolt:
+  name: Firebolt
+  aliases: [fire bolt]
+  mp: 6
+  target: {range: 7}
+  effects:
+    - {damage: [11, 17]}
+
+mend:
+  name: Mend
+  mp: 5
+  effects:
+    - {heal: 15}
+
+lumen:
+  name: Lumen
+  mp: 4
+  effects:
+    - {reveal: 12}

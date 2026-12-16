@@ -1,0 +1,24 @@
+start: root
+nodes:
+  root:
+    text: "Psst. Scavenged goods, fresh off the... well. Fresh-ish."
+    choices:
+      - {text: "Show me what you have.", do: [{open_shop: scavenger_stall}], goto: end}
+      - {text: "Where does all this come from?", goto: where}
+      - {text: "Do you know anything about magic?", goto: magic}
+      - {text: "Goodbye.", goto: end}
+
+  where:
+    text: >-
+      People go down into the deep. Not all of them come back up. Their things do,
+      though, if you know where to look.
+    choices:
+      - {text: "...Right.", goto: root}
+
+  magic:
+    text: >-
+      Magic's just words, said right. Anybody can shout 'firebolt', but if you've
+      never read it properly you'll just spit and wave your arms about. I sell a
+      healer's primer, if you've got the coin.
+    choices:
+      - {text: "Thanks.", goto: root}

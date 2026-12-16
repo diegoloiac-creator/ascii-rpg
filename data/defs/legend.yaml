@@ -1,0 +1,55 @@
+# How .xp cells become game content.
+#
+# Keys are a single character, optionally followed by a foreground colour:
+#   "g"         matches any 'g'
+#   "g#ff3030"  matches only a 'g' drawn in EXACTLY that colour (takes priority)
+# Characters are the unicode equivalents of CP437 glyphs (e.g. "♣", "≈", "▲").
+
+# Physical properties of terrain tiles.
+tiles:
+  wall:    {walkable: false, transparent: false}
+  floor:   {walkable: true,  transparent: true}
+  tree:    {walkable: false, transparent: false}
+  water:   {walkable: false, transparent: true}
+  pillar:  {walkable: false, transparent: true}   # stalagmites, campfires: block movement, not sight
+
+# Layer 0 (terrain). Value is a tile name, or {tile, spawn} to also place an
+# entity (door, etc.) on that cell. The cell keeps its painted glyph/colours.
+terrain:
+  "#": wall
+  ".": floor
+  ",": floor
+  "·": floor
+  '"': floor
+  "░": floor
+  ">": floor
+  "<": floor
+  "♣": tree
+  "≈": water
+  "▲": pillar
+  "☼": pillar
+  "+": {tile: floor, spawn: door}
+  "+#8090ff": {tile: floor, spawn: great_door}
+
+# Layer 1 (entity spawns). Value is a monster / item / npc / feature id.
+# Maps can add or override entries with `legend:` in their own YAML.
+spawns:
+  "r": rat
+  "b": cave_bat
+  "g": goblin
+  "g#ff3030": goblin_chief
+  "s": skeleton
+  "M": cave_mother
+  "!": healing_potion
+  "!#5080ff": mana_potion
+  "?": scroll_lightning
+  "?#e8d8a0": torn_page
+  "?#c0a060": old_tome
+  ")": short_sword
+  ")#e0e0ff": long_sword
+  "[": leather_armor
+  "=#ffd250": ring_of_vigor
+  "$": gold_pile
+  "@#c0c0ff": stranger
+  "@#a080ff": shadow_gazer
+  "@#60e060": trader
